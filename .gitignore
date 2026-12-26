@@ -3,22 +3,18 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-
 # ===== Node =====
 node_modules/
 dist/
 *.tsbuildinfo
 coverage/
-
 # ===== Cloudflare Workers 本地产物 =====
 .wrangler/
-
 # ===== 环境与密钥（严禁提交）=====
 .env
 .env.local
 .env.*.local
 pipeline/run_pipeline_env.bat
-
 # ===== 数据文件 =====
 # 官方培养方案 PDF 与爬虫索引（注意：不带斜杠，软链也能命中）
 unpress_pdf
@@ -27,21 +23,19 @@ downloads/
 # courses.db 与 pipeline/output/ 需入库：导出脚本从它们生成前端静态数据
 pipeline/reports/
 pipeline/cache/
-
 # ===== 日志 =====
 *.log
 .playwright-cli/
-
 # ===== 工具内部数据 =====
 .codebuddy/
-
 # ===== 操作系统杂项 =====
 .DS_Store
 Thumbs.db
-
 # ===== 根目录临时产物（仅仓库根级，不影响子目录）=====
 # 生成截图/快照时遗留到根目录的文件，用前导斜杠锚定根目录，
 # 避免被 `git add .` 误带；子目录（如 docs/ui、各模块资源）不受影响。
 /*.png
 /*.yaml
+!/pnpm-workspace.yaml
+!/pnpm-lock.yaml
 /package-lock.json
