@@ -1,10 +1,17 @@
 # 毕业要求查询与学分核查系统
 
-面向学生的免登录工具型网站：浏览本专业毕业要求所涉全部课程，勾选「已修读 / 计划修读」，实时查看学分进度与缺口。数据底座由离线管线从官方培养方案 PDF 抽取生成，并与课程数据库交叉核对学分一致性。
+面向学生的免登录工墋网站：浏览本专业毕业要求所涉全部课程，勾选「已修读 / 计划修读」，实时查看学分进度与缺口。数据底座由离线管线从官方培养方案 PDF 抽取生成，并与课程数据库交叉核对学分一致性。
 
 > 毕业审核以教务处官方认定为准，本工具仅供参考。
 
 已覆盖 **4 个学年 · 255 份培养方案**（主修 / 辅修 / Extended Major / 学院要求），全部可在线浏览。
+
+## 重构方向（2026-09-15 设计，待用户拍板）
+
+- **设计文档**：[docs/superpowers/specs/2026-09-15-arch-refactor-design.md](docs/superpowers/specs/2026-09-15-arch-refactor-design.md)（2026-09-15；状态：设计已确认、待 user review 后转实现计划）。
+- **目标架构**：pnpm monorepo（`apps/web|api|worker` + `packages/contracts|domain|mongo|mineru-client`）+ Nuxt3 前端呈现 + NestJS 后端业务/核算 + MongoDB Atlas 唯一资料权威 + Vercel services；分两期交付。
+- **一期顺序**：monorepo 与 contracts/domain 移植 → Atlas 建库与 migrate-legacy（255 份 JSON + 1144 门课程，revision: 1）→ 公开 API 与匿名 session/audit → Nuxt3 核心视图 → 255 份 golden 对比与 preview 验收。
+- **当前状态与边界**：本仓库与旧静态站 https://newone-6pw.pages.dev 仍为唯一事实来源且在线；是否全量重写与 Atlas 建库由用户拍板。已完成 `scripts/sync_to_atlas.py`（未设 `MONGODB_URI` 即跳过），未动 Atlas/DNS/旧静态站。
 
 ## 架构总览
 
