@@ -1,0 +1,19 @@
+{
+  "name": "@gradcheck/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "vitest run --passWithNoTests",
+    "lint": "biome lint src",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@gradcheck/contracts": "workspace:*",
+    "@gradcheck/domain": "workspace:*",
+    "@gradcheck/mongo": "workspace:*"
+  }
+}
